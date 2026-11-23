@@ -15,7 +15,7 @@ import "./legal.css";
 
 export const metadata: Metadata = {
   title: "Legal",
-  description: "BrainKB's privacy, fair use, data sharing, data processing and other policies.",
+  description: "BrainKB's privacy, data sharing and enrichment policy.",
 };
 
 export default function LegalPage() {

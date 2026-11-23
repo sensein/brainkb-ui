@@ -88,6 +88,9 @@
 
 .lp .lg-body{min-width:0;font-size:16.5px;line-height:1.75;color:#2f3b50}
 .lp .lg-body p{margin:0}
+/* Justified prose; hyphenation keeps the word gaps even. Tables and headings stay left-aligned. */
+.lp .lg-body p,.lp .lg-body li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.lp .lg-body td p,.lp .lg-body th p{text-align:left}
 .lp .lg-body a{color:var(--blue);text-decoration:underline;text-decoration-color:#bfdbfe;text-underline-offset:3px}
 .lp .lg-body a:hover{text-decoration-color:var(--blue)}
 .lp .lg-body b{color:var(--ink);font-weight:600}

@@ -1,0 +1,292 @@
+# BrainKB's single policy: privacy, data sharing and enrichment. Shown at /legal/privacy-policy
+# (/privacy-policy and the old /legal/fair-use, /legal/data-sharing and /legal/data-processing
+# redirect here). See README.md for the format.
+id: privacy-policy
+name: Privacy, Data Sharing and Enrichment Policy
+tagline: What happens to data you submit, who can see it, what making it public means, and optional enrichment.
+summary: >-
+  This policy explains what happens when you submit data to BrainKB, how private and public spaces are handled,
+  and what changes when you choose optional enrichment. The key points are: data remains governed by the
+  visibility of its space; every submission receives mandatory automated checks; publication requires additional
+  review; and enrichment is off unless you opt in.
+history:                        # newest first; the newest date is shown as "Updated"
+  - version: "0.1"
+    date: "2026-11-23"
+    author: Tek Raj Chhetri
+    changes: >-
+      First draft. Replaces the separate Privacy, Fair Use, Data Sharing & Reuse and Data Processing policies
+      with one policy, and adds mandatory ingestion checks, optional enrichment, reserved curated public spaces,
+      and service limits.
+contact:
+  label: Policy questions
+  email: tekraj@mit.edu
+sections:
+  - title: About This Draft
+    blocks:
+      - note: >-
+          This is a service policy draft for review. It should be checked against BrainKB's actual technical
+          configuration, contracts, and applicable legal requirements before publication.
+
+  - title: Data and Accounts
+    blocks:
+      - p: >-
+          A **space** is a workspace that holds one or more knowledge graphs and related materials, such as files,
+          literature reviews, and ingestion records. A space may be private or public. Data inherits the
+          visibility and access rules of its space and any applicable subspace.
+      - h: Sign-in and Session Cookie
+      - p: >-
+          When you sign in through a supported identity provider, BrainKB receives basic profile information the
+          provider shares, such as your name, email address, and ORCID iD. BrainKB uses this information for
+          authentication and account administration. A session cookie keeps you signed in and expires after no
+          more than seven days unless you sign out sooner.
+      - h: Personal Access Tokens
+      - p: >-
+          If you create a personal access token, it is linked to your account, shown only when created, stored
+          in hashed form, and can be revoked by you.
+      - h: Analytics Cookies
+      - p: >-
+          With your consent, we use Google Tag Manager to collect analytics about how the website is used, so
+          that we can improve it. Analytics are loaded only after you click "Accept" on the cookie banner; if you
+          click "Decline", they are not loaded.
+      - p: >-
+          Your choice is stored in a cookie named `cookie_consent` for one year. You can change it by clearing
+          that cookie in your browser, after which the banner will ask you again.
+
+  - title: How BrainKB Handles Submitted Data
+    blocks:
+      - h: No Routine Human Reading or Unrelated Use
+      - p: >-
+          We do not manually read or use your submitted content for our own purposes. BrainKB does automatically
+          process submitted data as needed to provide the service, including receiving and parsing it, running
+          required ingestion checks, storing it in the selected space, recording provenance, and maintaining
+          search functionality. These technical operations do not make private data public.
+      - p: >-
+          Authorized administrators may access or manage data only when needed to operate, secure, troubleshoot,
+          or support the service, or when required by law. Access should be limited to the task and handled under
+          BrainKB's applicable access controls. BrainKB does not use private content for advertising or model
+          training.
+      - h: Mandatory Checks During Every Ingestion
+      - p: >-
+          Every ingestion is subject to mandatory checks, whether the destination space is private or public.
+          These checks are part of processing the submission and may include format and schema validation, policy
+          and safety screening, and checks intended to identify content that must not be encoded or retained.
+          BrainKB may reject, or request correction of, a submission that fails a check or requires review. The
+          exact checks depend on the data type and the platform's current capabilities.
+      - p: >-
+          Private spaces receive these basic checks at ingestion. A private space is not exempt from the checks
+          simply because it is not publicly visible. Automated checks reduce risk but cannot guarantee that all
+          prohibited, sensitive, inaccurate, or improperly licensed content will be detected. You remain
+          responsible for having the rights and authority to submit the data and for ensuring its use is
+          consistent with applicable consent, law, and agreements.
+      - p: >-
+          For accepted ingestions, BrainKB attributes the job to the account that submitted it and records
+          provenance, including when it occurred and what was added. Provenance supports traceability; it does
+          not by itself establish that submitted content is accurate or lawful.
+
+  - title: Private and Public Spaces
+    blocks:
+      - h: Private Spaces
+      - p: >-
+          A private space is readable only by its authorized members and by administrators acting within the
+          limited circumstances described above. Private data may be processed for ingestion, provenance,
+          storage, and access-controlled search. Public search and unauthenticated visitors do not receive results
+          from private spaces.
+      - h: Public Spaces
+      - p: A public space is readable by everyone.
+      - note: Any subspace within a public space is always public.
+      - h: Moving Data From Private to Public
+      - p: >-
+          Making a private space, subspace, graph, or dataset public is a separate release decision. Before
+          publication, BrainKB applies additional checks appropriate to public release. These may include checks
+          for personal or sensitive information, prohibited content, licensing or rights concerns, and whether
+          the data appears suitable for public access. BrainKB may block, delay, or request changes to a release
+          that does not pass these checks.
+      - callout:
+          title: Public data can be copied
+          text: >-
+            Only authorized owners or designated release workflows can make data public. Once public, data may be
+            read by anyone, including through BrainKB's website, search, and AI-assistant interfaces. Public users
+            may copy or reuse it, and BrainKB cannot control copies made outside the service. Removing or
+            privatizing the BrainKB copy does not retrieve third-party copies.
+
+  - title: Optional Enrichment
+    blocks:
+      - h: Enrichment Is Off by Default
+      - p: >-
+          Enrichment is optional and off by default. Choosing to submit data to BrainKB does not enable
+          enrichment. You must opt in separately and choose which enrichment option to run on your selected data.
+      - p: "BrainKB offers two enrichment options:"
+      - list:
+          - >-
+            **Connect private data to public BrainKB data.** BrainKB uses the selected data to find and establish
+            connections to relevant entities, relations, or other structured information in BrainKB's public
+            spaces. This creates connections to existing public information; it does not publish your private
+            data.
+          - >-
+            **Add public information to a private knowledge graph.** BrainKB finds relevant connections or
+            information in public spaces and adds them to the selected private data. This updates the private
+            knowledge graph, so it may differ from the version you submitted. The additions remain subject to the
+            private space's access controls unless you separately make the data public.
+      - p: >-
+          For either option, the selected data, or the portions needed for the task, may be sent to the AI or
+          other service providers identified for that workflow. Those providers process it under their own terms.
+          BrainKB should identify the providers and explain the data flow when asking for your consent.
+      - p: >-
+          Enrichment results may contain errors or omissions. Review them before relying on, sharing, or
+          publishing them. BrainKB records enrichment activity and provenance where supported, so users can
+          distinguish submitted data from generated or added information.
+      - p: >-
+          You can decline enrichment or turn it off for future runs. Turning it off does not automatically remove
+          changes already made to a knowledge graph; review, revert, or delete those changes using the controls
+          available in BrainKB. Enrichment consent does not make a private space public or replace the additional
+          checks required before public release.
+
+  - title: Sharing With People
+    blocks:
+      - p: "Space owners can grant roles to other people:"
+      - table:
+          cols: [Role, What they can do]
+          rows:
+            - [Viewer, Read the space.]
+            - [Editor, Read the space and ingest data into it.]
+            - [Owner, "Manage the space, its membership, and its visibility."]
+      - p: >-
+          Access rules may also grant people or groups permission to read, contribute, or manage. Permissions on
+          parent spaces may apply to subspaces according to the configured access rules.
+      - p: >-
+          BrainKB administrators can manage spaces to operate the service and provide support, subject to the
+          limited-access commitment (see
+          [No Routine Human Reading or Unrelated Use](/legal/privacy-policy#how-brainkb-handles-submitted-data)). Private status limits
+          ordinary access; it does not prevent automated processing required to operate the service.
+
+  - title: Removal and Retention
+    blocks:
+      - p: >-
+          A space owner may request deletion through BrainKB's designated process. Deleting a space is intended
+          to remove its graphs, ingestion-history copies, members, access rules, search entries, and literature
+          reviews from BrainKB. The deletion action may remain in the provenance record. Deletion is permanent
+          once completed. If the data was public, copies made by other people while it was available are outside
+          BrainKB's control.
+      - p: >-
+          This policy does not specify retention periods for backups, logs, or provider-side copies. Those
+          periods and any applicable exceptions should be stated in BrainKB's operational retention documentation
+          and the relevant provider terms.
+
+  - title: Reserved Curated Public Spaces
+    blocks:
+      - p: >-
+          BrainKB may designate certain spaces for curated public releases. These spaces will be clearly
+          identified in the interface and submission instructions. Data submitted to one of these spaces remains
+          pending and is not public while it undergoes review and processing.
+      - p: >-
+          Every submission undergoes mandatory validation checks and enrichment. BrainKB may accept or decline a
+          submission based on validation and other release criteria.
+      - p: >-
+          Once a submission is accepted and processing is complete, it will be made publicly accessible and
+          included in the applicable public release under the CC0 1.0 public-domain dedication. This applies
+          whether or not BrainKB announces a separate release event. Any enrichment included with the submission
+          will also be part of that public release.
+      - callout:
+          title: Accepted submissions are permanent
+          text: >-
+            Accepted submissions cannot be deleted or withdrawn through BrainKB's standard user-request process.
+            Do not submit data to these spaces unless you have authority to make it public under CC0 1.0. This
+            includes any copyrighted or non-open-access material and any enrichment you authorize for inclusion.
+
+  - title: Public-Release Data and Reuse
+    blocks:
+      - p: >-
+          Outside the reserved curated public spaces described in
+          [Reserved Curated Public Spaces](/legal/privacy-policy#reserved-curated-public-spaces), a separate public-release workflow
+          may identify data that will be made openly available under a stated license or dedication, such as
+          CC0 1.0. Only data submitted through a clearly designated public-release mechanism is subject to that
+          workflow's stated release terms. Before submitting through such a mechanism, review its notice:
+          public-release data may be copied, modified, redistributed, and incorporated into other works. BrainKB
+          may process and distribute such data and derived datasets for the purposes stated in that notice.
+      - p: >-
+          Submitting data to an ordinary BrainKB space does not, by itself, place it under CC0 or any other open
+          license. The space's visibility and the data's license are separate matters. Accepted submissions in
+          the reserved curated public spaces are an exception and are released under the terms in
+          [Reserved Curated Public Spaces](/legal/privacy-policy#reserved-curated-public-spaces).
+
+  - title: Service Limits and Fair Use
+    blocks:
+      - p: >-
+          BrainKB API and MCP access are subject to fair-use controls and rate limits. These limits help protect
+          service availability and provide fair access to the community. BrainKB may throttle or temporarily
+          restrict requests that exceed applicable limits or disrupt the service. Rate limits may vary by endpoint
+          and usage pattern.
+      - p: >-
+          BrainKB does not offer unlimited ingestion. Each BrainKB space has a default storage limit of **3 GB**.
+          Ingestions that exceed the available space may be paused or rejected.
+      - p: >-
+          To encourage community participation, BrainKB may increase a space's storage limit when its owner
+          contributes high-quality public submissions that pass validation and curation to a curated space.
+          BrainKB will determine and communicate any increase based on the quality and value of the contribution.
+
+  - title: Your Responsibilities and Contact
+    blocks:
+      - p: >-
+          You are responsible for ensuring that you may submit the data and that required participant consent,
+          institutional approval, licenses, or agreements permit its storage, processing, optional enrichment, and
+          any release you choose. This includes copyrighted content, such as full text from non-open-access or
+          paywalled papers. A private space limits access to authorized members, but private visibility does not
+          itself grant permission to submit or process copyrighted content. Public release makes content
+          available to everyone and receives additional checks; those checks do not replace your responsibility
+          to ensure the release is authorized. You are responsible for claims arising from material you submit.
+      - p: >-
+          Do not submit content that should not be collected or encoded in BrainKB. If unsure, seek
+          institutional or data-governance guidance before submission.
+      - p: >-
+          For questions about access, enrichment, or deletion, contact the BrainKB team through the support
+          channel listed on the BrainKB website.
+
+  - title: Glossary of Key Terms
+    blocks:
+      - table:
+          cols: [Term, Meaning]
+          rows:
+            - [Data, "Information, files, or structured records that you submit to or create in BrainKB."]
+            - - Graph
+              - >-
+                A set of connected data statements, commonly represented as subject–predicate–object triples. A
+                graph can be stored within a BrainKB space. In this policy, "graph" always means a knowledge graph
+                (KG).
+            - - Space
+              - >-
+                A BrainKB workspace that contains one or more knowledge graphs and related materials. A space has
+                its own members, access rules, and visibility.
+            - - Subspace
+              - >-
+                A space nested within another space. Its access and visibility follow the parent and subspace
+                settings configured in BrainKB.
+            - - Ingestion
+              - >-
+                The process of submitting data to BrainKB so it can be checked, recorded, and added to a selected
+                space or graph.
+            - - Provenance
+              - >-
+                A record of where data came from and what happened to it, such as who submitted it, when it was
+                ingested, or whether enrichment changed the graph.
+            - - Private space
+              - >-
+                A space whose content is accessible only to authorized members, and to administrators in the
+                limited circumstances described in this policy.
+            - - Public space
+              - A space whose published content can be read by anyone, including people who are not signed in.
+            - - Enrichment
+              - >-
+                Optional processing that may extract, map, or generate structured information, and may update a
+                KG to add knowledge or fix existing issues in it.
+            - - Enrichment consent
+              - >-
+                An explicit opt-in allowing BrainKB to run the selected enrichment workflow on the selected data.
+                It is off by default and does not make a private space public.
+            - - AI assistant provider
+              - >-
+                The company or service that operates the AI assistant you use. Its terms and privacy practices
+                govern information you submit to that assistant, subject to your agreements and applicable law.
+            - - Public release
+              - >-
+                The separate decision or workflow that makes selected data available to everyone. It is subject to
+                additional checks and any stated license or release terms.

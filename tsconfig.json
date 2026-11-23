@@ -16,7 +16,7 @@
     "isolatedModules": true,
     // enable this rule:
     "noImplicitAny": false,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {

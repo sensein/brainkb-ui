@@ -4,8 +4,11 @@ Each legal page at `/legal/<id>` (privacy, fair use, data sharing, terms, …) i
 one YAML file in this folder. Add, edit, reorder or remove them here. No code
 change is needed: `/legal` lists each one with its sections, and its search box covers them all.
 
-- **Order** comes from the file name: `01-…`, `02-…`. That order also numbers them
-  (Policy 01, 02, …).
+- There is currently one policy, `privacy-policy.yaml` (privacy, data sharing and
+  enrichment). Its old companions (fair use, data sharing, data processing) were merged
+  into it; their URLs redirect to it (next.config.mjs).
+- **Order** comes from the file name, if you add more: `01-…`, `02-…`. That order also
+  numbers them (Policy 01, 02, …).
 - **`_page.yaml`** holds the text of the `/legal` page itself (heading, intro,
   search placeholder) and the contact line at the end of each policy. It is not a
   policy; files starting with `_` are skipped.

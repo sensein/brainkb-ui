@@ -5,8 +5,16 @@ import withYAML from 'next-yaml';
 const nextConfig = withYAML({
   reactStrictMode: true,
   async redirects() {
-    // The privacy policy moved into the legal section; keep the old link working.
-    return [{ source: '/privacy-policy', destination: '/legal/privacy-policy', permanent: true }];
+    // The privacy policy moved into the legal section, and the separate fair-use, data-sharing and
+    // data-processing policies were merged into it; keep the old links working.
+    return [
+      { source: '/privacy-policy', destination: '/legal/privacy-policy', permanent: true },
+      ...['fair-use', 'data-sharing', 'data-processing'].map((id) => ({
+        source: `/legal/${id}`,
+        destination: '/legal/privacy-policy',
+        permanent: true,
+      })),
+    ];
   },
   // oxigraph loads its .wasm from its own directory at runtime; bundling it
   // breaks that path, so require it from node_modules on the server.
