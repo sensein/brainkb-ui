@@ -31,7 +31,13 @@ import "../browse.css";
 // useful for diagnostic entries that ask a different shape of question.
 // `noun` is how the row count reads ("120 resources"); entity/entities
 // otherwise.
-type ClassEntry = { name: string; category: string; queryTemplate?: string; noun?: [string, string] };
+// `flags` add Yes/No columns (and filters) saying whether an entity has a
+// related record of other classes, matched by id: a related record's id ends in
+// "<its class>-<this entity's name>" (Patch-seq: LongSquareFeatureSet-<cell>).
+// They reuse the class list query (browse.entities) for those classes, so they
+// need no query of their own; stored-query pages only.
+type Flag = { key: string; label: string; classes: string[] };
+type ClassEntry = { name: string; category: string; queryTemplate?: string; noun?: [string, string]; flags?: Flag[] };
 // `emptyLabel` replaces "Not recorded" for a missing value in that column.
 type Column = { key: string; label: string; emptyLabel?: string };
 // `separator` splits a cell holding several values (a GROUP_CONCAT) so each
@@ -113,7 +119,7 @@ export default function BrowsePage() {
 
 function BrowseView({ page }: { page: PageConfig }) {
   const graph = page.graph ?? CONFIG.defaults.graph;
-  const columns = page.columns ?? CONFIG.defaults.columns;
+  const baseColumns = page.columns ?? CONFIG.defaults.columns;
   const queryTemplate = page.queryTemplate ?? CONFIG.defaults.queryTemplate;
   // Merge the page's model over the defaults, so a page can set just a name
   // and url and still inherit classUrlTemplate. `model: null` opts out
@@ -135,6 +141,8 @@ function BrowseView({ page }: { page: PageConfig }) {
   const listQuery = searchParams?.toString() ?? "";
   const classParam = searchParams?.get("class");
   const selected = page.classes.find((c) => c.name === classParam) ?? page.classes[0];
+  const flags = selected.flags ?? [];
+  const columns: Column[] = [...baseColumns, ...flags.map((f) => ({ key: f.key, label: f.label }))];
   const replaceQuery = (params: URLSearchParams) =>
     router.replace(`/browse/${page.slug}?${params.toString()}`, { scroll: false });
   // Switching class drops the filters: their values belong to the old class.
@@ -155,7 +163,30 @@ function BrowseView({ page }: { page: PageConfig }) {
       setError(null);
       try {
         if (page.storedQueries) {
-          setRows(await runStoredQuery("browse.entities", { graph, category: entry.category }));
+          const entities: Binding[] = await runStoredQuery("browse.entities", { graph, category: entry.category });
+          // Each flag: the names of the entities that have a record of its classes.
+          const flagged = await Promise.all(
+            (entry.flags ?? []).map(async (flag) => {
+              const names = new Set<string>();
+              for (const cls of flag.classes) {
+                const category = page.classes.find((c) => c.name === cls)?.category;
+                if (!category) continue;
+                for (const r of (await runStoredQuery("browse.entities", { graph, category })) as Binding[]) {
+                  const last = shortId(r.id?.value ?? "");
+                  if (last.startsWith(`${cls}-`)) names.add(last.slice(cls.length + 1));
+                }
+              }
+              return [flag.key, names] as const;
+            }),
+          );
+          setRows(
+            entities.map((row) => ({
+              ...row,
+              ...Object.fromEntries(
+                flagged.map(([key, names]) => [key, { value: names.has(row.name?.value ?? "") ? "Yes" : "No" }]),
+              ),
+            })),
+          );
           return;
         }
         const sparqlQuery = (entry.queryTemplate ?? queryTemplate)
@@ -187,7 +218,7 @@ function BrowseView({ page }: { page: PageConfig }) {
 
   // Filtering is client-side over the rows already loaded, so it needs no
   // extra query.
-  const filterSpecs = page.filters ?? [];
+  const filterSpecs: FilterSpec[] = [...(page.filters ?? []), ...flags.map((f) => ({ key: f.key }))];
   // Selected values per filter key, read from the URL. Values within a filter
   // are OR'd, filters are AND'd with each other.
   const selections: Record<string, Set<string>> = Object.fromEntries(
