@@ -420,6 +420,13 @@ pages:
     # A mapping's cluster links to its cell type on /taxonomy.
     taxonomyLinks:
       - "https://identifiers.org/brain-bican/vocab/mapped_cluster"
+    # Records that are on DANDI (a recording's NWB file, a donor as a DANDI
+    # subject; schema:sameAs in the linkset made by
+    # models/patchseq/rdf/make_dandi_links.py) get an "On DANDI" section
+    # linking to /dandi. A cell shows its recording's file and its donor.
+    dandiLinks:
+      links: "https://brainkb.org/graph/links/patchseq-dandi/"
+      dandi: "https://brainkb.org/graph/dandi/"
     # The links present in patchseq_sample.ttl (class -> class).
     modelEdges:
       - { from: "PatchedCell", to: "Donor", label: "wasDerivedFrom" }

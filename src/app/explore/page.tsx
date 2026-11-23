@@ -48,6 +48,15 @@ const TYPES: DataType[] = [
     action: "Browse Patch-seq cells",
   },
   {
+    name: "DANDI datasets",
+    icon: "◎",
+    desc: "Neurophysiology datasets in the DANDI archive: species, approaches and contributors for every dandiset, and for some the files with their subjects and sessions, linked to the Patch-seq cells they record.",
+    sources: "DANDI archive",
+    programs: ["BICAN", "BBQS"],
+    href: "/dandi",
+    action: "Browse dandisets",
+  },
+  {
     name: "BICAN Resources",
     icon: "▣",
     desc: "All resources published by the BICAN consortium.",

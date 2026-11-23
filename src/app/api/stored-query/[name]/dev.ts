@@ -5,6 +5,7 @@
 import * as taxonomy from '@/src/app/taxonomy/queries';
 import * as literature from '@/src/app/literature/queries';
 import * as browse from '@/src/app/browse/queries';
+import * as dandi from '@/src/app/dandi/queries';
 
 const QUERIES: Record<string, string> = {
     'taxonomy.taxa': taxonomy.TAXA_QUERY,
@@ -26,6 +27,16 @@ const QUERIES: Record<string, string> = {
     'browse.entities': browse.ENTITIES_QUERY,
     'browse.detail': browse.DETAIL_QUERY,
     'browse.cluster_taxa': browse.CLUSTER_TAXA_QUERY,
+    'browse.dandi_links': browse.DANDI_LINKS_QUERY,
+    'dandi.dandisets': dandi.DANDISETS_QUERY,
+    'dandi.asset_counts': dandi.ASSET_COUNTS_QUERY,
+    'dandi.dandiset': dandi.DANDISET_QUERY,
+    'dandi.contributors': dandi.CONTRIBUTORS_QUERY,
+    'dandi.subjects': dandi.SUBJECTS_QUERY,
+    'dandi.assets': dandi.ASSETS_QUERY,
+    'dandi.patchseq_counts': dandi.PATCHSEQ_COUNTS_QUERY,
+    'dandi.patchseq_files': dandi.PATCHSEQ_FILES_QUERY,
+    'dandi.patchseq_donors': dandi.PATCHSEQ_DONORS_QUERY,
 };
 
 export const devEndpoint = () =>

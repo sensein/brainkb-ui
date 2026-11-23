@@ -9,9 +9,13 @@
 const PREFIXES = `PREFIX biolink: <https://w3id.org/biolink/vocab/>
 PREFIX bican: <https://identifiers.org/brain-bican/vocab/>
 PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>`;
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX dandi: <http://schema.dandiarchive.org/>
+PREFIX pav: <http://purl.org/pav/>`;
 
-export const LIMITS = { ENTITIES: 2000, DETAIL: 2000, CLUSTER_TAXA: 500 };
+export const LIMITS = { ENTITIES: 2000, DETAIL: 2000, CLUSTER_TAXA: 500, DANDI_LINKS: 200 };
 
 // The entities of one class ({{category}}, an IRI-valued biolink:category),
 // with their label and description.
@@ -64,3 +68,25 @@ WHERE {
   }
 }
 LIMIT ${LIMITS.CLUSTER_TAXA}`;
+
+// Where a record ({{id}}) is on DANDI, for pages with dandiLinks: the record
+// itself or a record one step from it ({{graph}}: a cell's recording and donor,
+// a feature set's recording) linked by schema:sameAs ({{links}}, the linkset) to
+// a DANDI file or subject ({{dandi}}, the DANDI graph), with its dandiset.
+export const DANDI_LINKS_QUERY = `${PREFIXES}
+SELECT DISTINCT ?via ?viaLabel ?kind ?target ?path ?subjectId ?dandiset ?dandisetName
+WHERE {
+  { BIND(<{{id}}> AS ?via) }
+  UNION { GRAPH <{{graph}}> { ?via prov:wasDerivedFrom <{{id}}> } }
+  UNION { GRAPH <{{graph}}> { <{{id}}> prov:wasDerivedFrom ?via } }
+  GRAPH <{{links}}> { ?via schema:sameAs ?target }
+  OPTIONAL { GRAPH <{{graph}}> { ?via rdfs:label ?viaLabel } }
+  GRAPH <{{dandi}}> {
+    { ?target a dandi:Asset ; dandi:path ?path ; schema:isPartOf ?v . ?dandiset pav:hasCurrentVersion ?v . BIND("file" AS ?kind) }
+    UNION
+    { ?target a dandi:Participant ; schema:identifier ?subjectId ; schema:isPartOf ?dandiset . BIND("subject" AS ?kind) }
+    ?dandiset pav:hasCurrentVersion ?current . ?current schema:name ?dandisetName .
+  }
+}
+ORDER BY ?kind ?dandiset ?path
+LIMIT ${LIMITS.DANDI_LINKS}`;
