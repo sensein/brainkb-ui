@@ -25,16 +25,16 @@ NAMES = {  # UI export -> stored name, and the parameters it takes besides graph
  ("browse", "ENTITIES_QUERY"): ("browse.entities", {"category": "iri"}),
  ("browse", "DETAIL_QUERY"): ("browse.detail", {"id": "iri"}),
  ("browse", "CLUSTER_TAXA_QUERY"): ("browse.cluster_taxa", {"clusters": "iri_list"}),
- ("browse", "DANDI_LINKS_QUERY"): ("browse.dandi_links", {"id": "iri", "links": "iri", "dandi": "iri"}),
+ ("browse", "DANDI_LINKS_QUERY"): ("browse.dandi_links", {"id": "iri"}),
  ("dandi", "DANDISETS_QUERY"): ("dandi.dandisets", {}),
  ("dandi", "ASSET_COUNTS_QUERY"): ("dandi.asset_counts", {}),
  ("dandi", "DANDISET_QUERY"): ("dandi.dandiset", {"dandiset": "iri"}),
  ("dandi", "CONTRIBUTORS_QUERY"): ("dandi.contributors", {"dandiset": "iri"}),
  ("dandi", "SUBJECTS_QUERY"): ("dandi.subjects", {"dandiset": "iri"}),
  ("dandi", "ASSETS_QUERY"): ("dandi.assets", {"dandiset": "iri"}),
- ("dandi", "PATCHSEQ_COUNTS_QUERY"): ("dandi.patchseq_counts", {"links": "iri"}),
- ("dandi", "PATCHSEQ_FILES_QUERY"): ("dandi.patchseq_files", {"dandiset": "iri", "patchseq": "iri", "links": "iri"}),
- ("dandi", "PATCHSEQ_DONORS_QUERY"): ("dandi.patchseq_donors", {"dandiset": "iri", "patchseq": "iri", "links": "iri"}),
+ ("dandi", "PATCHSEQ_COUNTS_QUERY"): ("dandi.patchseq_counts", {}),
+ ("dandi", "PATCHSEQ_FILES_QUERY"): ("dandi.patchseq_files", {"dandiset": "iri"}),
+ ("dandi", "PATCHSEQ_DONORS_QUERY"): ("dandi.patchseq_donors", {"dandiset": "iri"}),
 }
 entries = []
 for page in ["taxonomy", "literature", "browse", "dandi"]:

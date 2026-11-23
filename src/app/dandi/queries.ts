@@ -5,10 +5,11 @@
 // (version-free, pav:hasCurrentVersion -> <id>/<version>) and
 // http://dandiarchive.org/asset/<uuid>. Run as stored queries, like
 // ../browse/queries.ts: {{graph}} is the page's graph, {{dandiset}} a
-// version-free dandiset IRI. The Patch-seq queries also read the Patch-seq
-// graph ({{patchseq}}) and the links between the two ({{links}}: schema:sameAs
-// from a Patch-seq recording to its DANDI asset and from a donor to its DANDI
-// subject, made by models/patchseq/rdf/make_dandi_links.py).
+// version-free dandiset IRI. The Patch-seq queries also read the Patch-seq data
+// and the links between the two (schema:sameAs from a Patch-seq recording to its
+// DANDI asset and from a donor to its DANDI subject, made by
+// models/patchseq/rdf/make_dandi_links.py), which are in the same graph: a stored
+// query reads only {{graph}}, the graph the query service checks access for.
 
 const PREFIXES = `PREFIX dandi: <http://schema.dandiarchive.org/>
 PREFIX schema: <http://schema.org/>
@@ -168,7 +169,7 @@ LIMIT ${LIMITS.ASSETS}`;
 export const PATCHSEQ_COUNTS_QUERY = `${PREFIXES}
 SELECT ?dandiset (COUNT(DISTINCT ?asset) AS ?cells)
 WHERE {
-  GRAPH <{{links}}> { ?recording schema:sameAs ?asset . FILTER(STRSTARTS(STR(?asset), "http://dandiarchive.org/asset/")) }
+  GRAPH <{{graph}}> { ?recording schema:sameAs ?asset . FILTER(STRSTARTS(STR(?asset), "http://dandiarchive.org/asset/")) }
   GRAPH <{{graph}}> { ?asset schema:isPartOf ?v . ?dandiset pav:hasCurrentVersion ?v . }
 }
 GROUP BY ?dandiset
@@ -179,9 +180,9 @@ LIMIT ${LIMITS.DANDISETS}`;
 export const PATCHSEQ_FILES_QUERY = `${PREFIXES}
 SELECT ?asset ?cell ?cellLabel ?region (SAMPLE(?accession) AS ?cluster)
 WHERE {
-  GRAPH <{{links}}> { ?recording schema:sameAs ?asset . }
+  GRAPH <{{graph}}> { ?recording schema:sameAs ?asset . }
   GRAPH <{{graph}}> { ?asset schema:isPartOf ?v . <{{dandiset}}> pav:hasCurrentVersion ?v . }
-  GRAPH <{{patchseq}}> {
+  GRAPH <{{graph}}> {
     ?recording prov:wasDerivedFrom ?cell .
     ?cell a bican:PatchedCell ; rdfs:label ?cellLabel .
     OPTIONAL { ?cell bican:patched_cell_structure ?region }
@@ -196,11 +197,11 @@ LIMIT ${LIMITS.PATCHSEQ}`;
 export const PATCHSEQ_DONORS_QUERY = `${PREFIXES}
 SELECT ?subject ?donor ?donorLabel (COUNT(DISTINCT ?cell) AS ?cells)
 WHERE {
-  GRAPH <{{links}}> {
+  GRAPH <{{graph}}> {
     ?donor schema:sameAs ?subject .
     FILTER(STRSTARTS(STR(?subject), CONCAT(STR(<{{dandiset}}>), "/subject/")))
   }
-  GRAPH <{{patchseq}}> {
+  GRAPH <{{graph}}> {
     ?donor rdfs:label ?donorLabel .
     OPTIONAL { ?cell prov:wasDerivedFrom ?donor ; a bican:PatchedCell . }
   }

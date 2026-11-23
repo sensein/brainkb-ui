@@ -20,7 +20,7 @@ import { instrumentSerif, plexSans, plexMono } from "../components/marketing/fon
 import { COLORS, CARD_SURFACE } from "../components/marketing/tokens";
 import FilterMenu, { type FilterOption } from "../browse/FilterMenu";
 import { runStoredQuery } from "../browse/stored";
-import { type Binding, GRAPH, LINKS_GRAPH, bytes, dandisetId, list } from "./format";
+import { type Binding, GRAPH, bytes, dandisetId, list } from "./format";
 import "../browse/browse.css";
 
 type Row = {
@@ -78,7 +78,7 @@ function DandiList() {
         const [dandisets, counts, patchseq] = await Promise.all([
           runStoredQuery("dandi.dandisets", { graph: GRAPH }),
           runStoredQuery("dandi.asset_counts", { graph: GRAPH }),
-          runStoredQuery("dandi.patchseq_counts", { graph: GRAPH, links: LINKS_GRAPH }),
+          runStoredQuery("dandi.patchseq_counts", { graph: GRAPH }),
         ]);
         const linkedCells = new Map<string, number>(
           patchseq.map((c: Binding) => [c.dandiset?.value ?? "", Number(c.cells?.value ?? 0)]),

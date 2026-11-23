@@ -18,7 +18,7 @@ import { instrumentSerif, plexSans, plexMono } from "../../components/marketing/
 import { COLORS, CARD_SURFACE } from "../../components/marketing/tokens";
 import { runStoredQuery } from "../../browse/stored";
 import { LIMITS } from "../queries";
-import { type Binding, DANDISET_IRI, GRAPH, LINKS_GRAPH, PATCHSEQ_GRAPH, age, bytes, date, list } from "../format";
+import { type Binding, DANDISET_IRI, GRAPH, age, bytes, date, list } from "../format";
 import "../../browse/browse.css";
 
 const v = (b: Binding | undefined, key: string) => b?.[key]?.value ?? "";
@@ -60,14 +60,13 @@ function Dandiset() {
     (async () => {
       try {
         const args = { graph: GRAPH, dandiset };
-        const linked = { ...args, patchseq: PATCHSEQ_GRAPH, links: LINKS_GRAPH };
         const [rec, people, subj, files, psFiles, psDonors] = await Promise.all([
           runStoredQuery("dandi.dandiset", args),
           runStoredQuery("dandi.contributors", args),
           runStoredQuery("dandi.subjects", args),
           runStoredQuery("dandi.assets", args),
-          runStoredQuery("dandi.patchseq_files", linked),
-          runStoredQuery("dandi.patchseq_donors", linked),
+          runStoredQuery("dandi.patchseq_files", args),
+          runStoredQuery("dandi.patchseq_donors", args),
         ]);
         setCells(new Map(psFiles.map((b: Binding) => [v(b, "asset"), b])));
         setDonors(new Map(psDonors.map((b: Binding) => [v(b, "subject"), b])));

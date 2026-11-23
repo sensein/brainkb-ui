@@ -1,11 +1,12 @@
 "use client";
 
 /**
- * "On DANDI" section of a browse detail page, for pages with `dandiLinks` in
- * class-browser.yaml (Patch-seq): the DANDI files and subjects the record — or
- * a record one step from it, such as a cell's recording or donor — is the same
- * as, through a linkset graph, each linking to its dandiset on /dandi. Renders
- * nothing when there is no link.
+ * "On DANDI" section of a browse detail page, for pages with `dandiLinks: true`
+ * in class-browser.yaml (Patch-seq): the DANDI files and subjects the record —
+ * or a record one step from it, such as a cell's recording or donor — is the
+ * same as (the Patch-seq <-> DANDI linkset, in the page's graph with the DANDI
+ * data), each linking to its dandiset on /dandi. Renders nothing when there is
+ * no link.
  */
 
 import { useEffect, useState } from "react";
@@ -13,24 +14,23 @@ import Link from "next/link";
 import { COLORS, CARD_SURFACE } from "../components/marketing/tokens";
 import { runStoredQuery } from "./stored";
 
-export type DandiLinksConfig = { links: string; dandi: string };
 type Binding = Record<string, { value?: string } | undefined>;
 
 const v = (b: Binding, key: string) => b[key]?.value ?? "";
 const dandisetId = (iri: string) => iri.split("/").filter(Boolean).pop() ?? iri;
 
-export default function DandiLinks({ graph, id, config }: { graph: string; id: string; config: DandiLinksConfig }) {
+export default function DandiLinks({ graph, id }: { graph: string; id: string }) {
   const [rows, setRows] = useState<Binding[]>([]);
 
   useEffect(() => {
     let cancelled = false;
-    runStoredQuery("browse.dandi_links", { graph, id, links: config.links, dandi: config.dandi })
+    runStoredQuery("browse.dandi_links", { graph, id })
       .then((data) => !cancelled && setRows(data))
       .catch(() => {}); // no links (or no linkset loaded): the section stays hidden
     return () => {
       cancelled = true;
     };
-  }, [graph, id, config.links, config.dandi]);
+  }, [graph, id]);
 
   if (rows.length === 0) return null;
   return (

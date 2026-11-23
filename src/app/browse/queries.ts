@@ -70,18 +70,20 @@ WHERE {
 LIMIT ${LIMITS.CLUSTER_TAXA}`;
 
 // Where a record ({{id}}) is on DANDI, for pages with dandiLinks: the record
-// itself or a record one step from it ({{graph}}: a cell's recording and donor,
-// a feature set's recording) linked by schema:sameAs ({{links}}, the linkset) to
-// a DANDI file or subject ({{dandi}}, the DANDI graph), with its dandiset.
+// itself or a record one step from it (a cell's recording and donor, a feature
+// set's recording) linked by schema:sameAs (the Patch-seq <-> DANDI linkset) to a
+// DANDI file or subject, with its dandiset. The linkset and the DANDI data are
+// in the page's graph too: a stored query reads only {{graph}}, the graph the
+// query service checks access for.
 export const DANDI_LINKS_QUERY = `${PREFIXES}
 SELECT DISTINCT ?via ?viaLabel ?kind ?target ?path ?subjectId ?dandiset ?dandisetName
 WHERE {
   { BIND(<{{id}}> AS ?via) }
   UNION { GRAPH <{{graph}}> { ?via prov:wasDerivedFrom <{{id}}> } }
   UNION { GRAPH <{{graph}}> { <{{id}}> prov:wasDerivedFrom ?via } }
-  GRAPH <{{links}}> { ?via schema:sameAs ?target }
+  GRAPH <{{graph}}> { ?via schema:sameAs ?target }
   OPTIONAL { GRAPH <{{graph}}> { ?via rdfs:label ?viaLabel } }
-  GRAPH <{{dandi}}> {
+  GRAPH <{{graph}}> {
     { ?target a dandi:Asset ; dandi:path ?path ; schema:isPartOf ?v . ?dandiset pav:hasCurrentVersion ?v . BIND("file" AS ?kind) }
     UNION
     { ?target a dandi:Participant ; schema:identifier ?subjectId ; schema:isPartOf ?dandiset . BIND("subject" AS ?kind) }

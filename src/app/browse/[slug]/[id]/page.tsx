@@ -34,7 +34,7 @@ import MarketingFooter from "../../../components/marketing/MarketingFooter";
 import { instrumentSerif, plexSans, plexMono } from "../../../components/marketing/fonts";
 import { COLORS, CARD_SURFACE } from "../../../components/marketing/tokens";
 import ModelFigure, { type ModelEdge } from "../../ModelFigure";
-import DandiLinks, { type DandiLinksConfig } from "../../DandiLinks";
+import DandiLinks from "../../DandiLinks";
 import browserConfig from "@/src/config/yaml/class-browser.yaml";
 import "../../browse.css";
 
@@ -54,9 +54,10 @@ type PageConfig = {
   // Use the query service's stored queries (see ../../queries.ts), so
   // signed-out visitors can read a graph too large for the space fallback.
   storedQueries?: boolean;
-  // A linkset graph to DANDI and the DANDI graph: adds an "On DANDI" section
-  // (../../DandiLinks.tsx) for records linked to DANDI files or subjects.
-  dandiLinks?: DandiLinksConfig;
+  // The page's graph also holds the DANDI data and links to it: adds an
+  // "On DANDI" section (../../DandiLinks.tsx) for records linked to DANDI files
+  // or subjects.
+  dandiLinks?: boolean;
 };
 
 // The most specific named taxon of each cluster: the parent with an accession
@@ -534,7 +535,7 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
               linkSuffix={linkSuffix}
               hrefOf={hrefOf}
             />
-            {page.dandiLinks && <DandiLinks graph={graph} id={id} config={page.dandiLinks} />}
+            {page.dandiLinks && <DandiLinks graph={graph} id={id} />}
             {entityClass && hasModelEdges && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <span style={{ font: "500 12px var(--font-plex-mono)", color: COLORS.muted }}>
