@@ -466,15 +466,6 @@ pages:
         category: "https://identifiers.org/brain-bican/vocab/PatchedCell"
         noun: ["cell", "cells"]
         description: "A cell recorded with patch clamp and then collected for sequencing."
-        # Yes/No columns and filters: the cell has feature sets of these
-        # classes (their ids end in "<class>-<cell name>").
-        flags:
-          - key: "ephys"
-            label: "Ephys"
-            classes: ["LongSquareFeatureSet", "ShortSquareFeatureSet", "RampFeatureSet", "ChirpFeatureSet"]
-          - key: "morphology"
-            label: "Morphology"
-            classes: ["MorphologyFeatureSet"]
       - name: "Donor"
         category: "https://identifiers.org/brain-bican/vocab/Donor"
         noun: ["donor", "donors"]
