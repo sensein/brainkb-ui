@@ -2,10 +2,13 @@
 
 export type Binding = Record<string, { value?: string } | undefined>;
 
-export const GRAPH = "https://brainkb.org/graph/dandi/";
-// The Patch-seq graph (as on /browse/patchseq) and the links between it and the DANDI graph.
-export const PATCHSEQ_GRAPH = "https://brainkb.org/graph/bican-basal-ganglia/";
-export const LINKS_GRAPH = "https://brainkb.org/graph/links/patchseq-dandi/";
+// The DANDI data, the Patch-seq data (as on /browse/patchseq) and the links
+// between them are all loaded into the same graph; the queries take each as a
+// parameter, so they can also live in graphs of their own.
+const BICAN_BG = "https://brainkb.org/graph/bican-basal-ganglia/";
+export const GRAPH = BICAN_BG;
+export const PATCHSEQ_GRAPH = BICAN_BG;
+export const LINKS_GRAPH = BICAN_BG;
 export const DANDISET_IRI = "http://dandiarchive.org/dandiset/";
 
 // "DANDI:000569" or a dandiset IRI -> "000569".

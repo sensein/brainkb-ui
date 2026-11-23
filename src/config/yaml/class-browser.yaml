@@ -424,9 +424,10 @@ pages:
     # subject; schema:sameAs in the linkset made by
     # models/patchseq/rdf/make_dandi_links.py) get an "On DANDI" section
     # linking to /dandi. A cell shows its recording's file and its donor.
+    # The linkset and the DANDI data are in the Patch-seq graph too.
     dandiLinks:
-      links: "https://brainkb.org/graph/links/patchseq-dandi/"
-      dandi: "https://brainkb.org/graph/dandi/"
+      links: "https://brainkb.org/graph/bican-basal-ganglia/"
+      dandi: "https://brainkb.org/graph/bican-basal-ganglia/"
     # The links present in patchseq_sample.ttl (class -> class).
     modelEdges:
       - { from: "PatchedCell", to: "Donor", label: "wasDerivedFrom" }

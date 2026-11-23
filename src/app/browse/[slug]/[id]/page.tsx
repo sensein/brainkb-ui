@@ -331,7 +331,11 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
 
   const outgoing = rows.filter((r) => r.direction?.value === "out");
   const attributes = outgoing.filter((r) => refTarget(r.other, id) === null);
-  const connections = outgoing.filter((r) => refTarget(r.other, id) !== null);
+  // With dandiLinks, the record's schema:sameAs links to DANDI are listed under
+  // "On DANDI" (with their dandiset), not again as bare ids here.
+  const connections = outgoing.filter(
+    (r) => refTarget(r.other, id) !== null && !(page.dandiLinks && r.predicate?.value === "http://schema.org/sameAs"),
+  );
   const incoming = rows.filter((r) => r.direction?.value === "in");
 
   // The category attribute tells us which of the page's classes this is, so
