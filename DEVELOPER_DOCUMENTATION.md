@@ -165,7 +165,8 @@ brainkb-ui/
 **When to modify:** Adding images, icons, or other static files.
 
 **Key Files:**
-- `brainkb_logo.png` - Application logo
+- `brainkb/` - Brand assets: `logo-light.png` / `logo-dark.png` (wordmark for light / dark backgrounds), `mark-light.svg` (square mark), app and maskable icons
+- `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `site.webmanifest` - Browser and home-screen icons
 - `default-triple.jsonld` - Default JSON-LD template
 - `treeData.json` - Tree data for visualization
 

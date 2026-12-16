@@ -59,8 +59,7 @@ export default function MarketingHeader() {
           aria-label="BrainKB home"
           style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, fontWeight: 700, letterSpacing: "-.8px", color: COLORS.ink }}
         >
-          <Image src="/brainkb_logo.png" alt="" width={38} height={38} style={{ width: 38, height: 38, borderRadius: "50%" }} priority />
-          BrainKB
+          <Image src="/brainkb/logo-light.png" alt="BrainKB" width={2080} height={558} style={{ width: "auto", height: 44 }} priority />
         </Link>
         <nav aria-label="Main navigation" style={{ display: "flex", gap: 28, fontSize: 14, flexWrap: "wrap", alignItems: "center", color: "#596476" }}>
           {NAV_LINKS.map((link) => {

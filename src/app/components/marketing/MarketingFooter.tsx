@@ -25,8 +25,7 @@ export default function MarketingFooter() {
         <div style={{ display: "flex", justifyContent: "space-between", gap: "32px 96px", flexWrap: "wrap" }}>
           <div style={{ flex: "1 1 320px" }}>
             <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 19, fontWeight: 700, letterSpacing: "-.5px", color: COLORS.ink }}>
-              <Image src="/brainkb_logo.png" alt="" width={32} height={32} style={{ width: 32, height: 32, borderRadius: "50%" }} />
-              BrainKB
+              <Image src="/brainkb/logo-light.png" alt="BrainKB" width={2080} height={558} style={{ width: "auto", height: 40 }} />
             </Link>
             <p style={{ margin: "14px 0 0", maxWidth: "56ch", fontSize: 14, lineHeight: 1.65, color: "#5d6878" }}>
               An open neuroscience knowledge graph supported by U24MH130918 (BICAN Knowledgebase), P41EB019936

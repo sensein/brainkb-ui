@@ -23,7 +23,7 @@ links:
   - label: "Use with AI: every client"
     href: /mcp
 help: "{{SKILLS_REPO}}/issues"
-logo: /brainkb_logo.png
+logo: /brainkb/mark-light.svg
 chooseAgent: true
 tryIt:
   - label: npx
