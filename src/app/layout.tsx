@@ -30,6 +30,14 @@ export const metadata: Metadata = {
     template: "%s | BrainKB",
   },
   description: "A large-scale Neuroscience Knowledge Graph Infrastructure",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 // Viewport meta — REQUIRED for mobile responsiveness. Without
@@ -39,6 +47,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#101D49",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
