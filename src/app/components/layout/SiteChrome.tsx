@@ -23,6 +23,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   const standalone =
     pathname !== null && (MARKETING_ROUTES.has(pathname) || pathname.startsWith("/browse/")
+      || pathname === "/dandi" || pathname.startsWith("/dandi/")
       // Literature reviews: a top-menu section, in the marketing layout like the others.
       || pathname === "/knowledge-base/synth-scholar" || pathname.startsWith("/knowledge-base/synth-scholar/"));
 

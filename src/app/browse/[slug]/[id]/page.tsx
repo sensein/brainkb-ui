@@ -26,6 +26,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { runStoredQuery } from "../../stored";
 import { notFound, useParams, useSearchParams } from "next/navigation";
 import { Loader2, AlertCircle } from "lucide-react";
 import MarketingHeader from "../../../components/marketing/MarketingHeader";
@@ -33,6 +34,7 @@ import MarketingFooter from "../../../components/marketing/MarketingFooter";
 import { instrumentSerif, plexSans, plexMono } from "../../../components/marketing/fonts";
 import { COLORS, CARD_SURFACE } from "../../../components/marketing/tokens";
 import ModelFigure, { type ModelEdge } from "../../ModelFigure";
+import DandiLinks from "../../DandiLinks";
 import browserConfig from "@/src/config/yaml/class-browser.yaml";
 import "../../browse.css";
 
@@ -45,7 +47,38 @@ type PageConfig = {
   graph?: string;
   detailQueryTemplate?: string;
   model?: ModelSource;
+  // Predicates whose target is a taxonomy cluster (e.g. a Patch-seq cell's
+  // mapped_cluster). Those links open the cluster's cell type on /taxonomy
+  // (its most specific taxon with an accession id) instead of a record here.
+  taxonomyLinks?: string[];
+  // Use the query service's stored queries (see ../../queries.ts), so
+  // signed-out visitors can read a graph too large for the space fallback.
+  storedQueries?: boolean;
+  // The page's graph also holds the DANDI data and links to it: adds an
+  // "On DANDI" section (../../DandiLinks.tsx) for records linked to DANDI files
+  // or subjects.
+  dandiLinks?: boolean;
 };
+
+// The most specific named taxon of each cluster: the parent with an accession
+// id at the deepest level (has_parent+: a cluster may point only at its
+// cluster-level taxon). GRAPH ?g, because the taxonomy sits in its own graph.
+const CLUSTER_TAXON_QUERY = `PREFIX bican: <https://identifiers.org/brain-bican/vocab/>
+SELECT ?cluster ?taxon ?order
+WHERE {
+  VALUES ?cluster { {{clusters}} }
+  GRAPH ?g {
+    ?cluster bican:has_parent+ ?taxon .
+    ?taxon bican:accession_id ?accession ;
+           bican:part_of_set/bican:order ?order .
+  }
+}`;
+
+// Locally there is no query service for /taxonomy's stored queries, so dev
+// builds can point the link at the page's sample mode instead.
+const TAXONOMY_SAMPLE = process.env.NEXT_PUBLIC_DEV_TAXONOMY_SAMPLE === "1";
+const taxonomyHref = (taxon: string) =>
+  `/taxonomy?taxon=${encodeURIComponent(taxon)}${TAXONOMY_SAMPLE ? "&sample=1" : ""}`;
 type Term = { value?: string; type?: string; datatype?: string };
 type Row = { direction?: Term; predicate?: Term; other?: Term; otherCategory?: Term; otherLabel?: Term };
 
@@ -217,6 +250,10 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
         .replace(/\{\{localId\}\}/g, localId)
         .replace(/\{\{base\}\}/g, base)
         .replace(/\{\{id\}\}/g, id);
+      if (page.storedQueries) {
+        setRows(await runStoredQuery("browse.detail", { graph, id }));
+        return;
+      }
       const response = await fetch("/api/knowledge-base", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -233,11 +270,52 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
     } finally {
       setLoading(false);
     }
-  }, [graph, template, id, page.slug]);
+  }, [graph, template, id, page.slug, page.storedQueries]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  // Cluster -> its taxon on /taxonomy, for the predicates in page.taxonomyLinks.
+  const [taxonOf, setTaxonOf] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    const predicates = page.taxonomyLinks ?? [];
+    const clusters = [...new Set(
+      rows
+        .filter((r) => r.direction?.value === "out" && predicates.includes(r.predicate?.value ?? "") && r.other?.type === "uri")
+        .map((r) => r.other!.value!),
+    )];
+    if (clusters.length === 0) return;
+    let cancelled = false;
+    const sparqlQuery = CLUSTER_TAXON_QUERY.replace("{{clusters}}", clusters.map((c) => `<${c}>`).join(" "));
+    const lookup: Promise<Record<string, Term>[]> = page.storedQueries
+      ? runStoredQuery("browse.cluster_taxa", { graph, clusters: clusters.join(" ") })
+      : fetch("/api/knowledge-base", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug: `cluster-taxa-${page.slug}-${id}`, sparqlQuery }),
+        })
+          .then((res) => res.json())
+          .then((json) => (json?.success === false ? [] : json.data ?? []));
+    lookup
+      .then((data) => {
+        if (cancelled) return;
+        const best = new Map<string, { taxon: string; order: number }>();
+        for (const b of data) {
+          const cluster = b.cluster?.value, taxon = b.taxon?.value, order = Number(b.order?.value ?? -1);
+          if (!cluster || !taxon) continue;
+          const cur = best.get(cluster);
+          if (!cur || order > cur.order) best.set(cluster, { taxon, order });
+        }
+        setTaxonOf(new Map([...best].map(([c, v]) => [c, v.taxon])));
+      })
+      .catch(() => {}); // no taxon found: the link stays a plain record link
+    return () => { cancelled = true; };
+  }, [rows, page.taxonomyLinks, page.slug, page.storedQueries, graph, id]);
+  const hrefOf = (target: string) =>
+    taxonOf.has(target)
+      ? taxonomyHref(taxonOf.get(target)!)
+      : `/browse/${page.slug}/${encodeURIComponent(target)}${linkSuffix}`;
 
   // "class" rows are not content: they carry each neighbour's category so the
   // figure can name what this record is actually connected to.
@@ -254,7 +332,11 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
 
   const outgoing = rows.filter((r) => r.direction?.value === "out");
   const attributes = outgoing.filter((r) => refTarget(r.other, id) === null);
-  const connections = outgoing.filter((r) => refTarget(r.other, id) !== null);
+  // With dandiLinks, the record's schema:sameAs links to DANDI are listed under
+  // "On DANDI" (with their dandiset), not again as bare ids here.
+  const connections = outgoing.filter(
+    (r) => refTarget(r.other, id) !== null && !(page.dandiLinks && r.predicate?.value === "http://schema.org/sameAs"),
+  );
   const incoming = rows.filter((r) => r.direction?.value === "in");
 
   // The category attribute tells us which of the page's classes this is, so
@@ -442,6 +524,7 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
               targetOf={targetOf}
               neighbourLabel={neighbourLabel}
               linkSuffix={linkSuffix}
+              hrefOf={hrefOf}
             />
             <TermSection
               title="Connections"
@@ -450,7 +533,9 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
               targetOf={targetOf}
               neighbourLabel={neighbourLabel}
               linkSuffix={linkSuffix}
+              hrefOf={hrefOf}
             />
+            {page.dandiLinks && <DandiLinks graph={graph} id={id} />}
             {entityClass && hasModelEdges && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <span style={{ font: "500 12px var(--font-plex-mono)", color: COLORS.muted }}>
@@ -468,6 +553,7 @@ function DetailView({ page, id }: { page: PageConfig; id: string }) {
               targetOf={targetOf}
               neighbourLabel={neighbourLabel}
               linkSuffix={linkSuffix}
+              hrefOf={hrefOf}
             />
             <details className="detail-tech">
               <summary>Technical details: RDF identifiers ({rawRows.length} triples)</summary>
@@ -537,6 +623,7 @@ function TermSection({
   targetOf,
   neighbourLabel,
   linkSuffix,
+  hrefOf,
 }: {
   title: string;
   groups: Group[];
@@ -544,6 +631,7 @@ function TermSection({
   targetOf: (row: Row) => string | null;
   neighbourLabel: Map<string, string>;
   linkSuffix: string;
+  hrefOf: (target: string) => string;
 }) {
   if (groups.length === 0) return null;
 
@@ -592,6 +680,7 @@ function TermSection({
                             pageSlug={pageSlug}
                             neighbourLabel={neighbourLabel}
                             linkSuffix={linkSuffix}
+                            hrefOf={hrefOf}
                           />
                         </div>
                       ))}
@@ -613,12 +702,14 @@ function TermValue({
   pageSlug,
   neighbourLabel,
   linkSuffix,
+  hrefOf,
 }: {
   row: Row;
   target: string | null;
   pageSlug: string;
   neighbourLabel: Map<string, string>;
   linkSuffix: string;
+  hrefOf: (target: string) => string;
 }) {
   const value = row.other?.value || "";
   if (target) {
@@ -628,7 +719,7 @@ function TermValue({
     return (
       <>
         <Link
-          href={`/browse/${pageSlug}/${encodeURIComponent(target)}${linkSuffix}`}
+          href={hrefOf(target)}
           title={target}
           style={{ color: COLORS.accentPurple, fontWeight: 500 }}
         >
