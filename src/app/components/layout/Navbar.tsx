@@ -119,26 +119,23 @@ const Navbar: React.FC = () => {
             style={{ zIndex: 999999 }}>
             <div className="flex flex-wrap items-center justify-between mx-6 md:mx-8 lg:mx-12 p-4">
                 <Link href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-                    <Image 
-                        src="/brainkb_logo.png" 
-                        alt="BrainKB Logo"
-                        width={56}
-                        height={56}
-                        className="h-14 w-auto"
+                    {/* Wordmark already reads "BrainKB"; light/dark variants follow the theme. */}
+                    <Image
+                        src="/brainkb/logo-light.png"
+                        alt="BrainKB"
+                        width={2080}
+                        height={558}
+                        className="h-12 w-auto dark:hidden"
                         priority
                     />
-                    <span
-                        className="self-center whitespace-nowrap dark:text-white"
-                        style={{
-                            fontFamily: '"Instrument Serif", "Times New Roman", Georgia, serif',
-                            fontSize: 32,
-                            fontWeight: 400,
-                            letterSpacing: "-0.02em",
-                            lineHeight: 1.1,
-                        }}
-                    >
-                        BrainKB
-                    </span>
+                    <Image
+                        src="/brainkb/logo-dark.png"
+                        alt="BrainKB"
+                        width={2080}
+                        height={558}
+                        className="hidden h-12 w-auto dark:block"
+                        priority
+                    />
                 </Link>
 
                 <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">

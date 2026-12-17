@@ -275,13 +275,9 @@ export const Icon: React.FC<IconProps> = ({ name, size = 16, style }) => {
   );
 };
 
+// The BrainKB brain mark (square). For a full wordmark use /brainkb/logo-light.png.
 export const Logo: React.FC<{ size?: number; style?: React.CSSProperties }> = ({ size = 24, style }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" style={style}>
-    <circle cx="8" cy="8" r="2.5" fill="var(--bkb-primary)" />
-    <circle cx="24" cy="8" r="2.5" fill="var(--bkb-evidence)" />
-    <circle cx="16" cy="24" r="2.5" fill="var(--bkb-agent)" />
-    <circle cx="16" cy="14" r="1.5" fill="var(--bkb-publication)" />
-    <path d="M8 8 L16 14 M24 8 L16 14 M16 14 L16 24" stroke="var(--bkb-textMuted)" strokeWidth="1" />
-  </svg>
+  // eslint-disable-next-line @next/next/no-img-element -- static brand SVG from /public
+  <img src="/brainkb/mark-light.svg" alt="" width={size} height={size} style={{ flexShrink: 0, ...style }} />
 );
 
